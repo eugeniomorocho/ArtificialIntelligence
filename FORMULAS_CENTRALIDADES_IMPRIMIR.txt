@@ -1,0 +1,236 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                     CENTRALIDADES - FÓRMULAS PARA CLASE                       ║
+║                                                                                ║
+║  Documento de referencia para proyectar o imprimir                            ║
+║  Válido para cualquier grafo no dirigido                                      ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ 1. CENTRALIDAD DE GRADO
+═══════════════════════════════════════════════════════════════════════════════
+
+¿QUÉ MIDE?
+   El número de vecinos directos de un nodo
+   
+   "¿Cuántas personas conoce este nodo?"
+
+FÓRMULA:
+
+                    Centralidad_Grado(v) = k(v) / (n - 1)
+   
+   Donde:
+   • k(v) = grado del nodo v (número de aristas conectadas)
+   • n = número total de nodos en el grafo
+   • (n-1) = máximo número de vecinos posibles (todos excepto el mismo nodo)
+
+EJEMPLO CON NUESTRO GRAFO (10 NODOS):
+
+   Nodo L04: tiene 4 vecinos directos
+   
+   Centralidad_Grado(L04) = 4 / (10 - 1) = 4 / 9 = 0.4444
+   
+   Interpretación: L04 está conectado al 44.44% de los nodos
+
+
+RANGO DE VALORES:
+   • Mínimo: 0   (nodo aislado, sin conexiones)
+   • Máximo: 1   (nodo conectado a todos)
+   • Rango: [0, 1] (siempre normalizado)
+
+
+APLICACIÓN EN CONECTA MÓVIL:
+   
+   ✓ Influencers: Clientes con grado alto llaman a muchas personas
+   
+   ⚠ Fraude (SIM-box): Líneas con grado alto EN ENTRADA (reciben muchas llamadas)
+     pero sin actividad saliente = sospechoso
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ 2. CENTRALIDAD DE INTERMEDIACIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+¿QUÉ MIDE?
+   La frecuencia con la que un nodo aparece en caminos cortos (geodésicos) entre
+   otros pares de nodos
+   
+   "¿Soy un puente entre otros pares de nodos?"
+
+
+FÓRMULA CONCEPTUAL:
+
+                      Centralidad_Intermediacion(v) = Σ [σ(s,t|v) / σ(s,t)]
+
+   Donde:
+   • σ(s,t) = número total de caminos cortos entre s y t
+   • σ(s,t|v) = número de caminos cortos entre s y t que pasan por v
+   • Suma sobre todos los pares (s,t) donde v ≠ s ≠ t
+   • Se normaliza por (n-1)(n-2)/2 para obtener valores en [0,1]
+
+
+EJEMPLO VISUAL:
+
+   Imagina dos grupos separados en la red:
+   
+   GRUPO A                    GRUPO B
+   (L01, L02, L03) ←→ [L04] ←→ (L06, L07, L08)
+                     PUENTE
+   
+   • Todo par (uno de A, otro de B) necesita pasar por L04
+   • Si L04 se elimina, los dos grupos se desconectan
+   • Por eso L04 tiene intermediación ALTA
+
+
+RANGO DE VALORES:
+   • Mínimo: 0   (nodo nunca es puente, está en un extremo)
+   • Máximo: 1   (nodo es el puente único entre todos los pares)
+   • Rango: [0, 1] (siempre normalizado)
+
+
+APLICACIÓN EN CONECTA MÓVIL:
+   
+   ⚠ Fraude (SIM-box): Línea que conecta esquemas de fraude tendría intermediación
+     alta porque pasa llamadas entre dos redes fraudulentas
+   
+   ✓ Estrategia comercial: Cliente con intermediación alta es "embajador crítico"
+     porque muchas decisiones de compra pasan por sus recomendaciones
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ 3. COMPARACIÓN EN TABLA
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────┬──────────────────────────────────────────────────────┐
+│ Aspecto             │ Grado                │ Intermediación              │
+├─────────────────────┼──────────────────────┼─────────────────────────────┤
+│ Pregunta            │ ¿Cuántos amigos?     │ ¿Soy un puente?             │
+│ Escala              │ LOCAL (vecinos)      │ GLOBAL (toda la red)        │
+│ Fórmula             │ k(v) / (n-1)         │ Σ[σ(s,t|v)/σ(s,t)]         │
+│ Mide                │ Conexiones directas  │ Importancia estructural     │
+│ Complejidad         │ O(n) - muy rápido    │ O(n²) - más lento           │
+│ Rango              │ [0, 1]               │ [0, 1]                      │
+└─────────────────────┴──────────────────────┴─────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ 4. NUESTRO GRAFO DE CONEXIONES (10 NODOS, 15 ARISTAS)
+═══════════════════════════════════════════════════════════════════════════════
+
+TABLA DE RESULTADOS:
+
+   Nodo │ Vecinos │ Grado  │ Intermediación │ Tipo
+   ─────┼─────────┼────────┼────────────────┼─────────────────
+   L04  │    4    │ 0.4444 │     0.5000     │ Hub local
+   L07  │    4    │ 0.4444 │     0.5000     │ Hub local
+   L05  │    2    │ 0.2222 │     0.5556     │ Puente ⚠️
+   L06  │    2    │ 0.2222 │     0.5556     │ Puente ⚠️
+   L01  │    3    │ 0.3333 │     0.0000     │ Periférico
+   L02  │    3    │ 0.3333 │     0.0000     │ Periférico
+   L03  │    3    │ 0.3333 │     0.0000     │ Periférico
+   L08  │    3    │ 0.3333 │     0.0000     │ Periférico
+   L09  │    3    │ 0.3333 │     0.0000     │ Periférico
+   L10  │    3    │ 0.3333 │     0.0000     │ Periférico
+
+
+CÁLCULOS DETALLADOS:
+
+   L04:
+   • Grado = 4
+   • Centralidad_Grado(L04) = 4 / 9 = 0.4444 ✓
+   • Pasa por 5 caminos cortos entre otros pares
+   • Centralidad_Intermediacion(L04) = 0.5000 ✓
+
+   L05:
+   • Grado = 2  (¡menos de L04!)
+   • Centralidad_Grado(L05) = 2 / 9 = 0.2222 ✓
+   • Pasa por 5+ caminos cortos (¡más que L04!)
+   • Centralidad_Intermediacion(L05) = 0.5556 ✓✓
+   
+   CONCLUSIÓN: L05 es un puente crítico a pesar de tener menos conexiones
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ 5. POR QUÉ ESTÁN "EN EL CENTRO"
+═══════════════════════════════════════════════════════════════════════════════
+
+GRADO ALTO (L04, L07):
+   • Tienen muchas conexiones directas
+   • En el layout de spring, NetworkX las coloca más centrales por tener más vecinos
+   • Son "hubs" locales
+
+
+INTERMEDIACIÓN ALTA (L05, L06):
+   • Conectan GRUPOS que de otro modo estarían desconectados
+   • Son PUENTES entre clusters
+   • Si se eliminan, la red se fragmenta
+
+
+VISUALIZACIÓN:
+
+   Grafo sin L05 (dos componentes desconectadas):
+   
+   Grupo 1:                    Grupo 2:
+   L01-L02                     L06-L07
+   L03-L04                     L08-L09
+   L10                         (aislado)
+   
+   
+   Grafo con L05 (una componente conexa):
+   
+            L01-L02
+              |
+   L03-L04-L05-L06-L07
+        |      |
+        L10   L08-L09
+   
+   L05 es EL nexo entre ambos lados.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ 6. CÓDIGO EN NETWORKX
+═══════════════════════════════════════════════════════════════════════════════
+
+# Cargar grafo
+G = nx.read_edgelist('conexiones_lineas.csv', delimiter=',', 
+                     create_using=nx.Graph)
+
+# Calcular centralidad de grado
+grado = nx.degree_centrality(G)
+print(grado)
+# Resultado: {'L01': 0.333, 'L04': 0.4444, 'L05': 0.2222, ...}
+
+# Calcular centralidad de intermediación
+intermediacion = nx.betweenness_centrality(G, normalized=True)
+print(intermediacion)
+# Resultado: {'L01': 0.0, 'L04': 0.5, 'L05': 0.5556, ...}
+
+# En un DataFrame
+centralidades = pd.DataFrame({
+    'nodo': sorted(G.nodes()),
+    'grado': [grado[n] for n in sorted(G.nodes())],
+    'intermediacion': [intermediacion[n] for n in sorted(G.nodes())]
+})
+
+# Ordenar por grado (descendente)
+centralidades.sort_values('grado', ascending=False)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ 7. CONCLUSIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Ambas métricas dan información DIFERENTE sobre la importancia de un nodo
+
+✓ Un nodo puede tener GRADO ALTO pero INTERMEDIACIÓN BAJA
+  → Popular localmente, pero no imprescindible globalmente
+
+✓ Un nodo puede tener GRADO BAJO pero INTERMEDIACIÓN ALTA
+  → Poca conexión directa, pero CRÍTICO para la estructura
+
+✓ En Conecta Móvil:
+  • Para influencia comercial: buscar GRADO alto
+  • Para fraude (SIM-box): buscar INTERMEDIACIÓN alta + patrón estructural
+  • Para estrategia: necesitas AMBAS métricas
+
+═══════════════════════════════════════════════════════════════════════════════

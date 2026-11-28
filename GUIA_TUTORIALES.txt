@@ -1,0 +1,231 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║          TUTORIALES EDUCATIVOS - RESUMÉN RÁPIDO PARA CLASE                    ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+📚 TRES NOTEBOOKS TUTORIALES CREADOS:
+
+1️⃣  Tutorial_Autoencoder.ipynb
+   ─────────────────────────────
+   
+   OBJETIVO: Entender qué es un autoencoder y por qué detecta anomalías
+   
+   📋 CONTENIDO:
+      • Concepto: MLPRegressor donde entrada = salida
+      • Paso 1: Preparar datos (100 clientes normales)
+      • Paso 2: Entrenar autoencoder (capa oculta de 2 unidades)
+      • Paso 3: Reconstruir y calcular error MSE
+      • Paso 4: Definir umbral (percentil 90)
+      • Paso 5: Generar alertas de anomalías
+      • Paso 6: Comparar con PCA
+   
+   💡 PUNTO CLAVE PARA EXPLICAR EN CLASE:
+      "El autoencoder aprende a comprimir datos NORMALES perfectamente.
+       Cuando ve algo anómalo (nunca visto en entrenamiento), no sabe cómo
+       comprimirlo, así que falla → ERROR GRANDE = ALERTA."
+   
+   🎯 EJEMPLO DIDÁCTICO:
+      • Clientes normales: 120 min, 2.5 GB, 8 msg → reconstruye perfecto
+      • Cliente anómalo: 10 min, 0 GB, 0 msg → reconstruye mal (error grande)
+      → Alerta automática de comportamiento extraño
+   
+   ⏱️  TIEMPO DE CLASE: 20-30 minutos
+
+───────────────────────────────────────────────────────────────────────────────
+
+2️⃣  Tutorial_Grafos_NetworkX.ipynb
+   ───────────────────────────────
+   
+   OBJETIVO: Entender grafos, nodos, aristas y centralidades
+   
+   📋 CONTENIDO:
+      • Concepto: Nodos (líneas) + Aristas (conexiones)
+      • Paso 1: Crear grafo con 10 nodos y 15 aristas
+      • Paso 2: Visualizar con spring_layout
+      • Paso 3: Centralidad de Grado (¿Cuántos vecinos?)
+      • Paso 4: Centralidad de Intermediación (¿Qué tan importante para rutas?)
+      • Paso 5: Tabla comparativa de centralities
+      • Paso 6: Comparación L04 vs L05 (3-5 frases)
+      • Paso 7: Visualizar centralidades en el grafo
+      • Paso 8: Detectar componentes conectadas
+   
+   💡 PUNTO CLAVE PARA EXPLICAR EN CLASE:
+      "No es lo mismo tener muchos amigos que ser un puente entre grupos.
+       Grado = amigos locales. Intermediación = crítico para toda la red.
+       Un nodo puede tener bajo grado pero alta intermediación (puente invisible)."
+   
+   🎯 COMPARACIÓN L04 vs L05:
+      L04: 4 conexiones (grado alto) + puente (intermediación muy alta)
+      L05: 3 conexiones (grado bajo) + nodo local (intermediación baja)
+      → L04 es influencer global, L05 es influencer local
+   
+   ⏱️  TIEMPO DE CLASE: 25-35 minutos
+
+───────────────────────────────────────────────────────────────────────────────
+
+3️⃣  Tutorial_Node2Vec.ipynb
+   ────────────────────────
+   
+   OBJETIVO: Entender embeddings y cómo capturan posición en la red
+   
+   📋 CONTENIDO:
+      • Concepto: Convertir nodos en vectores (embeddings)
+      • Paso 1: Crear grafo ponderado (con pesos de frecuencia)
+      • Paso 2: Generar random walks (caminatas aleatorias)
+      • Paso 3: Crear embeddings basados en co-ocurrencia
+      • Paso 4: Calcular similitud coseno entre embeddings
+      • Paso 5: Visualizar en 2D con t-SNE
+      • Paso 6: Identificar influencers
+   
+   💡 PUNTO CLAVE PARA EXPLICAR EN CLASE:
+      "Un random walk es caminar aleatoriamente por la red.
+       Si lo haces muchas veces, los nodos que caminan juntos
+       son similares en estructura → Embeddings similares.
+       Nodos cercanos en el grafo = Vectores cercanos en el embedding."
+   
+   🎯 EJEMPLO DIDÁCTICO:
+      • Random walk 1: L01 → L04 → L05 → L06 → L07 → ...
+      • Random walk 2: L01 → L04 → L05 → L04 → L01 → ...
+      • L04 y L05 aparecen juntas en muchas caminatas
+      → Sus embeddings son similares → Tienen roles parecidos en la red
+   
+   ⏱️  TIEMPO DE CLASE: 30-40 minutos
+
+───────────────────────────────────────────────────────────────────────────────
+
+4️⃣  Comparativa_Tecnicas.ipynb
+   ────────────────────────────
+   
+   OBJETIVO: Ver cómo se aplican las 3 técnicas a Conecta Móvil
+   
+   📋 CONTENIDO:
+      • Tabla comparativa de las 3 técnicas
+      • Análisis de viabilidad (ventajas/desventajas)
+      • Recomendación final: AUTOENCODER
+      • Plan de implementación por trimestre
+      • Matriz de criterios con scoring
+      • Visualización de puntuaciones
+   
+   💡 CLAVE: Por qué elegir autoencoder primero
+      1. Validabilidad: modelo supervisado existe para comparar
+      2. Urgencia: churn es métrica crítica
+      3. Riesgo bajo: peor caso = contactos innecesarios
+      4. Rápido: 2-3 semanas alcanzable
+      5. Equipo: domina ML supervisado
+   
+   ⏱️  TIEMPO DE CLASE: 15-20 minutos (presentación ejecutiva)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎓 CÓMO USAR EN CLASE:
+
+ESTRUCTURA RECOMENDADA (90 minutos total):
+
+   Minuto 0-10:   Introducción a Conecta Móvil (problema + 3 iniciativas)
+   
+   Minuto 10-45:  Autoencoder (Tutorial_Autoencoder.ipynb)
+                   - Ejecutar paso por paso
+                   - Mostrar gráficos de errores
+                   - Explicar matrices de confusión
+   
+   Minuto 45-70:  Grafos + Centralidades (Tutorial_Grafos_NetworkX.ipynb)
+                   - Dibujar grafo en pizarra primero
+                   - Luego ejecutar notebook
+                   - Destacar L04 vs L05
+   
+   Minuto 70-90:  Decisión Final (Comparativa_Tecnicas.ipynb)
+                   - Mostrar tabla comparativa
+                   - Explicar matriz de criterios
+                   - Responder: ¿Cuál implementaría? ¿Por qué?
+
+ALTERNATIVA (si hay más tiempo):
+
+   + Minuto 90-110: Node2Vec (Tutorial_Node2Vec.ipynb)
+                    - Random walks en la pizarra
+                    - Luego en código
+                    - Visualización t-SNE
+   
+   + Minuto 110-130: Discusión grupal
+                     - ¿Qué pasaría si implementamos X?
+                     - ¿Dónde están los riesgos?
+                     - ¿Cómo validarías cada uno?
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ CARACTERÍSTICAS DE LOS TUTORIALES:
+
+Todos siguen el mismo formato:
+
+   1. CONCEPTO CON DIAGRAMA ASCII
+      ├─ Visualización del problema
+      ├─ Fórmulas o pseudocódigo
+      └─ Analogía intuitiva
+   
+   2. PASO A PASO SIN COMPRESIÓN
+      ├─ Código legible (una acción por línea)
+      ├─ Comentarios explicativos
+      ├─ print() descriptivos en cada paso
+      └─ Interpretación de resultados
+   
+   3. VISUALIZACIONES INMEDIATAS
+      ├─ Gráficos después de cada cálculo
+      ├─ Tablas de resultados
+      └─ Comparativas side-by-side
+   
+   4. APLICABILIDAD A CONECTA MÓVIL
+      ├─ Nomenclatura: líneas, llamadas, consumo
+      ├─ Datos sintéticos realistas
+      └─ Métricas relevantes para negocio
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 DATASETS UTILIZADOS:
+
+   • Autoencoder: 100 clientes (70 entrenamiento, 30 prueba + 5 anómalos)
+   • Grafos: 10 líneas, 15 conexiones (pequeño pero ilustrativo)
+   • Node2Vec: 10 líneas, 15 aristas ponderadas
+   • Comparativa: Tablas agregadas (sin datos nuevos)
+
+   ✓ Todos SON SINTÉTICOS (didácticos, no datos reales)
+   ✓ Todos son DETERMINÍSTICOS (semilla fija para reproducibilidad)
+   ✓ Todos se ejecutan en < 30 segundos
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 OBJETIVOS DE APRENDIZAJE:
+
+Al terminar la clase, los estudiantes entenderán:
+
+   1. ✓ Qué es un autoencoder y por qué detecta anomalías
+   2. ✓ Qué son grafos, nodos, aristas y centralidades
+   3. ✓ Qué son random walks y embeddings
+   4. ✓ Cuándo usar cada técnica (casos de uso)
+   5. ✓ Cómo evaluar qué iniciativa es más viable
+   6. ✓ Qué significa "validabilidad" vs "urgencia" vs "riesgo"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💻 REQUISITOS TÉCNICOS:
+
+   Python 3.9+
+   
+   Librerías:
+   ├─ numpy          (arrays numéricos)
+   ├─ pandas         (dataframes)
+   ├─ matplotlib     (gráficos)
+   ├─ sklearn        (ML: autoencoder, PCA, t-SNE)
+   └─ networkx       (grafos)
+   
+   Instalación:
+   pip install numpy pandas matplotlib scikit-learn networkx
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 PRÓXIMOS PASOS PARA EL USUARIO:
+
+   1. Revisar los 4 notebooks (ejecución completa)
+   2. Adaptar ejemplos a tu contexto específico
+   3. Preparar slides adicionales si necesitas
+   4. Practicar la clase completa (timing)
+   5. Estar listo para preguntas estudiantiles
+
+╚════════════════════════════════════════════════════════════════════════════════╝

@@ -1,0 +1,209 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                     🎯 INICIO RÁPIDO - QUÉ ABRIR PRIMERO                       ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+👇 ANTES DE LA CLASE (30 minutos antes)
+
+1. LEE ESTO PRIMERO (2 minutos)
+   ─────────────────────────────
+   📄 RESUMEN_ENTREGA.txt
+   
+   Te da el resumen completo de lo que tienes y cómo usarlo.
+
+2. REVISA TIMING Y ESTRUCTURA (5 minutos)
+   ──────────────────────────────────────
+   📄 GUIA_TUTORIALES.txt
+   
+   Elige: ¿90 minutos o 130 minutos?
+   Revisa el plan de clase que corresponda.
+
+3. PREPARA RESPUESTAS A PREGUNTAS (5 minutos)
+   ──────────────────────────────────────────
+   📄 CHEAT_SHEET.py
+   
+   Lee las "PREGUNTAS PARA HACER EN CLASE"
+   Estudia los "TIPS PARA LA CLASE"
+   Ten esto a mano durante la presentación.
+
+4. PRUEBA UN NOTEBOOK (10 minutos)
+   ──────────────────────────────
+   📔 Tutorial_Autoencoder.ipynb
+   
+   Abre en VS Code o Jupyter
+   Ejecuta primera y segunda celda
+   Verifica que se ejecuta sin errores
+   (Si falla → Instala: pip install numpy pandas matplotlib scikit-learn)
+
+5. VERIFICA PRESENTACIÓN (5 minutos)
+   ──────────────────────────────
+   📔 Comparativa_Tecnicas.ipynb
+   
+   Abre y ejecuta última celda
+   Verifica que ves la tabla y el gráfico
+   Esto es lo que mostrarás como recomendación final.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎓 DURANTE LA CLASE
+
+OPCIÓN A: 90 MINUTOS
+────────────────────
+
+Minuto 0-10:    Introducción (en pizarra o slides)
+                "Conecta Móvil tiene 3 problemas, 1 equipo, 1 trimestre.
+                 ¿Qué hacemos primero?"
+
+Minuto 10-45:   📔 Tutorial_Autoencoder.ipynb
+                □ Ejecuta paso a paso
+                □ Pausa en CONCEPTOS y GRÁFICOS
+                □ Haz preguntas (CHEAT_SHEET.py)
+                
+Minuto 45-70:   📔 Tutorial_Grafos_NetworkX.ipynb
+                □ Ejecuta paso a paso
+                □ Dibuja en pizarra el grafo primero
+                □ Destaca L04 vs L05
+                
+Minuto 70-90:   📔 Comparativa_Tecnicas.ipynb
+                □ Deja que lean tabla (1 min)
+                □ Pregunta: "¿Ustedes qué harían?"
+                □ Muestra recomendación (AUTOENCODER)
+
+OPCIÓN B: 130 MINUTOS (con Node2Vec)
+────────────────────────────────────
+
+Minuto 0-10:    Introducción
+Minuto 10-45:   Tutorial_Autoencoder.ipynb
+Minuto 45-70:   Tutorial_Grafos_NetworkX.ipynb
+Minuto 70-100:  📔 Tutorial_Node2Vec.ipynb
+                □ Ejecuta paso a paso
+                □ Random walks en pizarra primero
+Minuto 100-120: Comparativa_Tecnicas.ipynb
+Minuto 120-130: Discusión y preguntas
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 ORDEN DE LECTURA:
+
+ESTUDIANTE PROMEDIO:
+   1. RESUMEN_ENTREGA.txt (entender qué tienen)
+   2. README_TUTORIALES.md (entender estructura)
+   3. Tutorial_Autoencoder.ipynb (concepto 1)
+   4. Tutorial_Grafos_NetworkX.ipynb (concepto 2)
+   5. Tutorial_Node2Vec.ipynb (concepto 3)
+   6. Comparativa_Tecnicas.ipynb (aplicación)
+
+ESTUDIANTE APURADO:
+   1. GUIA_TUTORIALES.txt (punto clave de cada uno)
+   2. CHEAT_SHEET.py (código mínimo)
+   3. Comparativa_Tecnicas.ipynb (decisión final)
+
+PROFESOR PREPARÁNDOSE:
+   1. RESUMEN_ENTREGA.txt (resumen ejecutivo)
+   2. GUIA_TUTORIALES.txt (cómo explicar cada uno)
+   3. CHEAT_SHEET.py (preguntas de estudiantes)
+   4. Revisar cada notebook 1 vez
+   5. Listo para clase
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 CHECKLIST DE ÚLTIMO MINUTO
+
+□ ¿Tengo Python 3.9+?
+  → Terminal: python3 --version
+
+□ ¿Tengo las librerías?
+  → Terminal: pip list | grep -E "numpy|pandas|matplotlib|scikit|networkx"
+  → Si falta: pip install numpy pandas matplotlib scikit-learn networkx
+
+□ ¿Puedo abrir los notebooks?
+  → Opción 1: VS Code (Jupyter plugin)
+  → Opción 2: Jupyter Notebook (jupyter notebook en terminal)
+  → Opción 3: Google Colab (upload los .ipynb)
+
+□ ¿Se ejecutan sin errores?
+  → Abre Tutorial_Autoencoder.ipynb
+  → Ejecuta Paso 1 y Paso 2
+  → Si hay errores → Instala librerías faltantes
+
+□ ¿Tengo mis notas?
+  → Imprime o abre CHEAT_SHEET.py
+  → Ten GUIA_TUTORIALES.txt visible
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 TIPS DE ÚLTIMO MINUTO
+
+1. No ejecutes TODO de una vez
+   → Ejecuta celda por celda
+   → Pausa en gráficos (5 segundos)
+   → Luego pregunta "¿Qué ves?"
+
+2. Si algo falla, no entres en pánico
+   → Saltate esa celda
+   → Continúa con la siguiente
+   → Los conceptos se entienden igualmente
+
+3. Los estudiantes preguntan siempre lo mismo
+   → Consulta CHEAT_SHEET.py
+   → Busca "PREGUNTAS PARA HACER EN CLASE"
+   → Ahí están las 15 más comunes
+
+4. Si terminas temprano
+   → Abre el EJERCICIO PRÁCTICO (CHEAT_SHEET.py)
+   → Haz que los estudiantes lo resuelvan en grupo
+   → Excelente para retención
+
+5. Si necesitas más tiempo
+   → Salta Comparativa_Tecnicas.ipynb
+   → Los notebooks de conceptos son lo importante
+   → La decisión (AUTOENCODER) la puedes resumir en 2 minutos
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 ESTRUCTURA DE CARPETA (Para tu referencia)
+
+/Users/eugenio/Documents/ArtificialIntelligence/
+
+  ├─ Tutorial_Autoencoder.ipynb           ← Para clase (Paso 1)
+  ├─ Tutorial_Grafos_NetworkX.ipynb       ← Para clase (Paso 2)
+  ├─ Tutorial_Node2Vec.ipynb              ← Para clase (Paso 3, opcional)
+  ├─ Comparativa_Tecnicas.ipynb           ← Para clase (Conclusión)
+  │
+  ├─ RESUMEN_ENTREGA.txt                  ← LEE ESTO PRIMERO
+  ├─ GUIA_TUTORIALES.txt                  ← Cómo explicar cada uno
+  ├─ README_TUTORIALES.md                 ← Índice completo
+  ├─ CHEAT_SHEET.py                       ← Snippets + preguntas
+  │
+  └─ [OTROS ARCHIVOS - NO NECESARIOS PARA CLASE]
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 TU OBJETIVO COMO PROFESOR:
+
+No es que entienda 100% de las matemáticas.
+Es que entienda:
+
+✓ Autoencoder = Detecta cambios en ATRIBUTOS (comportamiento)
+✓ Grafos = Detecta patrones en ESTRUCTURA (red)
+✓ Node2Vec = Encuentra ROLES SIMILARES (embeddings)
+✓ AUTOENCODER es mejor AHORA (validable, rápido, bajo riesgo)
+
+Si lo entienden así, ganaste. El resto es detalles.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎬 ÚLTIMO CONSEJO:
+
+Los notebooks están listos para que los ejecutes celda por celda EN VIVO.
+No es "mira mis slides", es "mira cómo funciona de verdad".
+
+Eso es lo que enganchará a los estudiantes:
+VER cómo el modelo detecta anomalías
+VER cómo el grafo dibuja la red
+VER cómo los embeddings se parecen
+
+Mejor que cualquier PowerPoint.
+
+¡Buena clase! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════

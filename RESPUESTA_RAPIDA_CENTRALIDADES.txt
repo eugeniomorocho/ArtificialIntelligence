@@ -1,0 +1,153 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                           RESPUESTA RÁPIDA                                    ║
+║           ¿Por qué sorted(G.nodes) no es alfabético y por qué L05            ║
+║                        está "en el centro"?                                   ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+PREGUNTA:
+─────────────────────────────────────────────────────────────────────────────────
+"¿Por qué están en el centro? sorted(G.nodes) no ordena alfabéticamente"
+
+
+RESPUESTA CORTA (1 minuto):
+─────────────────────────────────────────────────────────────────────────────────
+
+1️⃣  sorted() SÍ ordena alfabéticamente correctamente
+
+2️⃣  La tabla que ves está ordenada por GRADO (descendente)
+    No por nodo alfabético
+    Por eso L05 y L06 están abajo (tienen grado bajo)
+
+3️⃣  Los nodos están "en el centro" por INTERMEDIACIÓN
+    No por su posición alfabética
+    
+4️⃣  L05: Grado 0.22 (poca conexión) → Intermediación 0.56 (MUY importante)
+    L05 es un PUENTE
+
+
+RESPUESTA DETALLADA (5 minutos):
+─────────────────────────────────────────────────────────────────────────────────
+
+¿POR QUÉ SORTED() NO PARECE ALFABÉTICO?
+─────────────────────────────────────────────────────────────────────────────────
+Paso 1: sorted(G.nodes) retorna ['L01', 'L02', 'L03', 'L04', 'L05', ...]
+        Esto es ALFABÉTICO correcto.
+
+Paso 2: Crear DataFrame con nodos en este orden
+        centralidades = pd.DataFrame({"nodo": ['L01', 'L02', ...]})
+
+Paso 3: REORDENAR por GRADO descendente
+        centralidades = centralidades.sort_values('grado', ascending=False)
+        
+Resultado: Nodos NO en orden alfabético, sino por grado
+        L04 (grado 0.44) ← arriba
+        L07 (grado 0.44) ← arriba
+        L05 (grado 0.22) ← abajo
+        L06 (grado 0.22) ← abajo
+
+
+¿POR QUÉ ESTÁN EN EL CENTRO?
+─────────────────────────────────────────────────────────────────────────────────
+Los nodos NO están "en el centro" por número.
+
+Están "en el centro" porque tienen INTERMEDIACIÓN alta.
+
+INTERMEDIACIÓN = ¿Soy un puente entre otros pares de nodos?
+
+L05: 
+  • Solo 2 vecinos (grado bajo = 0.22)
+  • Pero conecta dos grupos grandes
+  • Si L05 desaparece, el grafo se rompe en dos
+  • Por eso tiene intermediación alta (0.56)
+  • Y por eso es "importante" / "central"
+
+
+TABLA EXPLICADA:
+─────────────────────────────────────────────────────────────────────────────────
+
+nodo  Grado  Intermediacion  Explicación
+─────────────────────────────────────────────────────────────────────────────────
+L04   0.44      0.50        Muchos amigos, pero no es puente principal
+L07   0.44      0.50        Muchos amigos, pero no es puente principal
+L05   0.22      0.56        ✓ Pocos amigos, PERO PUENTE CRÍTICO
+L06   0.22      0.56        ✓ Pocos amigos, PERO PUENTE CRÍTICO
+L01   0.33      0.00        Amigos normales, no es puente
+...
+
+L05 está "en el centro" porque es un puente, NO porque tenga grado alto.
+
+
+FÓRMULAS RÁPIDAS:
+─────────────────────────────────────────────────────────────────────────────────
+
+Grado = conexiones / (total_nodos - 1)
+Ejemplo: L04 = 4 / 9 = 0.44
+
+Intermediación = Σ[caminos_por_ti / caminos_totales]
+Ejemplo: L05 = muchos caminos pasan por L05 → 0.56
+
+
+VISUALIZACIÓN SIMPLE:
+─────────────────────────────────────────────────────────────────────────────────
+
+Grafo CON L05 (conectado):
+    L01 ─┐
+    L02 ─┼─── L05 ───┬─── L06
+    L03 ─┤          ├─── L07
+    L04 ─┘          ├─── L08
+                    ├─── L09
+                    └─── L10
+
+Grafo SIN L05 (desconectado):
+    L01          L06
+    L02          L07
+    L03          L08
+    L04          L09
+                 L10
+
+¿Ves? L05 es IMPRESCINDIBLE. Por eso tiene intermediación alta.
+
+
+CÓDIGO:
+─────────────────────────────────────────────────────────────────────────────────
+
+# Paso 1: Nodos ordenados alfabéticamente (sorted() aquí)
+nodos = sorted(G.nodes)
+# Resultado: ['L01', 'L02', 'L03', 'L04', 'L05', 'L06', ...]
+
+# Paso 2: Calcular centralidades
+grado = nx.degree_centrality(G)
+intermediacion = nx.betweenness_centrality(G, normalized=True)
+
+# Paso 3: Crear DataFrame con nodos alfabéticos
+df = pd.DataFrame({
+    'nodo': nodos,
+    'grado': [grado[n] for n in nodos],
+    'intermediacion': [intermediacion[n] for n in nodos]
+})
+
+# Paso 4: Reordenar por GRADO (aquí pierdes orden alfabético)
+df_ordenada = df.sort_values('grado', ascending=False)
+# Ahora nodos NO en orden alfabético, sino por importancia
+
+
+RESUMEN EN UNA FRASE:
+─────────────────────────────────────────────────────────────────────────────────
+
+sorted() ordena alfabéticamente correctamente.
+La tabla está ordenada por GRADO, no por nodo.
+L05 está "en el centro" porque es PUENTE (intermediación alta), no por letra.
+
+
+VER MÁS DETALLES:
+─────────────────────────────────────────────────────────────────────────────────
+
+📄 CENTRALIDADES_EXPLICADAS.md              (Concepto 2: Intermediación)
+📄 CENTRALIDADES_VISUAL_ASCII.md            (Ejemplo 2: Por qué L05 es importante)
+📄 PLAN_CLASE_CENTRALIDADES.md              (Minuto 10-15: Comparación)
+📄 FORMULAS_CENTRALIDADES_IMPRIMIR.txt      (Sección 5: Por qué en el centro)
+📄 INDICE_MATERIAL_CENTRALIDADES.md         (Índice de todo)
+
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,254 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                     RESUMEN FINAL DE ENTREGA                                  ║
+║                  Material Completo de Centralidades                            ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+📚 ARCHIVOS ENTREGADOS
+════════════════════════════════════════════════════════════════════════════════
+
+✅ INDICE_MATERIAL_CENTRALIDADES.md (9.6 KB)
+   ├─ Qué es cada archivo
+   ├─ Cómo usarlos en clase
+   ├─ Respuesta a tu pregunta
+   └─ START HERE ← LEE ESTO PRIMERO
+
+✅ PLAN_CLASE_CENTRALIDADES.md (10 KB)
+   ├─ Timing minuto por minuto
+   ├─ Qué decir en cada momento
+   ├─ Código a ejecutar
+   ├─ Preguntas para estudiantes
+   └─ Uso: Guía de clase
+
+✅ CENTRALIDADES_EXPLICADAS.md (4.4 KB)
+   ├─ Resumen ejecutivo
+   ├─ Fórmulas en formato legible
+   ├─ Tabla comparativa
+   ├─ Analogías familiares
+   └─ Uso: Referencia rápida
+
+✅ CENTRALIDADES_VISUAL_ASCII.md (7.7 KB)
+   ├─ Diagramas ASCII
+   ├─ Ejemplos visuales (4 casos)
+   ├─ Por qué están "en el centro"
+   ├─ Código Python
+   └─ Uso: Cuando necesites visualizar
+
+✅ FORMULAS_CENTRALIDADES_IMPRIMIR.txt (12 KB)
+   ├─ Fórmulas grandes y legibles
+   ├─ Tabla de resultados
+   ├─ Cálculos paso a paso
+   ├─ Formato para proyectar
+   └─ Uso: Proyección en clase o impresión
+
+✅ Resolucion_practica.ipynb (MODIFICADO)
+   ├─ 4 celdas nuevas de EXPLICACIÓN
+   ├─ Incluyen fórmulas LaTeX
+   ├─ Total: 33 celdas (antes 29)
+   ├─ Celdas 24-27: Teoría
+   ├─ Celdas 29-31: Código
+   └─ Uso: Ejecución en clase
+
+════════════════════════════════════════════════════════════════════════════════
+
+
+🎯 TU PREGUNTA RESPONDIDA
+════════════════════════════════════════════════════════════════════════════════
+
+PREGUNTA:
+"¿Por qué sorted(G.nodes) no es alfabéticamente y por qué están en el centro?"
+
+RESPUESTA CORTA:
+─ sorted() SÍ ordena alfabéticamente
+─ La tabla que ves está ordenada por GRADO (descendente), no por nodo
+─ Los nodos están "en el centro" porque su INTERMEDIACIÓN es alta
+─ L05 y L06 tienen pocas conexiones (grado bajo)
+─ Pero son PUENTES críticos (intermediación alta)
+
+LECTURA RECOMENDADA:
+1. CENTRALIDADES_EXPLICADAS.md → "Concepto 2: Intermediación"
+2. CENTRALIDADES_VISUAL_ASCII.md → "Ejemplo 2: Grado Bajo, Intermediación Alta"
+3. PLAN_CLASE_CENTRALIDADES.md → "Minuto 10-15: Comparación"
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+
+📋 RUTA RÁPIDA PARA CLASE
+════════════════════════════════════════════════════════════════════════════════
+
+30 MINUTOS COMPLETOS (sigue este orden):
+
+Minuto 00-02: Abre PLAN_CLASE_CENTRALIDADES.md
+Minuto 02-05: Explica "Centralidad de Grado" (PLAN minuto 00-05)
+             Muestra: CENTRALIDADES_EXPLICADAS.md + PLAN
+Minuto 05-10: Explica "Centralidad de Intermediación" (PLAN minuto 05-10)
+             Muestra: CENTRALIDADES_VISUAL_ASCII.md (Ejemplo 2)
+Minuto 10-15: Compara ambas (PLAN minuto 10-15)
+             Muestra: Tabla en CENTRALIDADES_EXPLICADAS.md
+Minuto 15-25: Ejecuta notebook (PLAN minuto 15-25)
+             Celdas 24-31 de Resolucion_practica.ipynb
+             Proyecta resultados
+Minuto 25-30: Haz preguntas (PLAN minuto 25-30)
+             Usa preguntas del documento PLAN
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+
+🔑 CONCEPTOS CLAVE EXPLICADOS
+════════════════════════════════════════════════════════════════════════════════
+
+CENTRALIDAD DE GRADO:
+  Pregunta:  ¿Cuántos vecinos directos?
+  Fórmula:   grado(v) / (n-1)
+  Rango:     [0, 1]
+  Escala:    LOCAL (solo vecinos)
+  L04:       4 conexiones → 0.4444
+  
+CENTRALIDAD DE INTERMEDIACIÓN:
+  Pregunta:  ¿Soy un puente?
+  Fórmula:   Σ[caminos_por_v / caminos_totales]
+  Rango:     [0, 1]
+  Escala:    GLOBAL (toda la red)
+  L05:       Conecta dos grupos → 0.5556
+
+DIFERENCIA CLAVE:
+  L04: Muchos amigos (0.44 grado), pero puedo hablar sin otros (0.50 intermediación)
+  L05: Pocos amigos (0.22 grado), pero IMPRESCINDIBLE (0.56 intermediación)
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+
+📊 TABLA COMPARATIVA
+════════════════════════════════════════════════════════════════════════════════
+
+Nuestro Grafo de 10 Nodos:
+
+Nodo │ Grado  │ Intermediación │ Tipo
+─────┼────────┼────────────────┼─────────────────────
+L04  │ 0.4444 │     0.5000     │ Hub local (muchos amigos)
+L07  │ 0.4444 │     0.5000     │ Hub local (muchos amigos)
+L05  │ 0.2222 │     0.5556     │ PUENTE (poca conexión, muy importante)
+L06  │ 0.2222 │     0.5556     │ PUENTE (poca conexión, muy importante)
+L01  │ 0.3333 │     0.0000     │ Periférico (normal, no importante)
+... etc ...
+
+CLAVE: L05 está "en el centro" (intermediación alta) aunque tenga menos amigos (grado bajo)
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+
+✅ CHECKLIST ANTES DE CLASE
+════════════════════════════════════════════════════════════════════════════════
+
+Preparación (30 minutos antes):
+  [ ] Leí INDICE_MATERIAL_CENTRALIDADES.md completo
+  [ ] Leí PLAN_CLASE_CENTRALIDADES.md completo
+  [ ] Tengo todos los archivos abiertos en tabs/ventanas
+  [ ] Verificué que el notebook ejecuta sin errores
+  [ ] Probé celdas 24-31 del notebook
+  [ ] Memoricé las 5 preguntas (PLAN minuto 25-30)
+  [ ] Tengo FORMULAS_CENTRALIDADES_IMPRIMIR.txt listo para proyectar
+
+Durante clase:
+  [ ] Sigo PLAN_CLASE_CENTRALIDADES.md minuto por minuto
+  [ ] Consulto CENTRALIDADES_EXPLICADAS.md cuando necesito referencia
+  [ ] Uso CENTRALIDADES_VISUAL_ASCII.md para explicar L05
+  [ ] Ejecuto notebook en el minuto 15
+  [ ] Hago preguntas en el minuto 25
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+
+🎓 OBJETIVO: LOS ESTUDIANTES DEBEN ENTENDER
+════════════════════════════════════════════════════════════════════════════════
+
+✓ Grado cuenta AMIGOS directos (LOCAL)
+✓ Intermediación mide IMPORTANCIA ESTRUCTURAL (GLOBAL)
+✓ Son independientes (un nodo puede tener uno alto y otro bajo)
+✓ L05 es importante porque CONECTA dos grupos
+✓ NetworkX calcula esto con 2 líneas de código
+✓ En Conecta Móvil necesitas AMBAS para resolver problemas distintos
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+
+📞 PREGUNTAS FRECUENTES
+════════════════════════════════════════════════════════════════════════════════
+
+P1: ¿Puedo saltarme celdas del notebook?
+R:  Sí. Las celdas 24-27 son markdown (lectura). Las 29-31 (código) son 
+    obligatorias para ver resultados.
+
+P2: ¿Qué pasa si no tengo el notebook?
+R:  Puedes usar solo los archivos markdown. No necesitas código ejecutable 
+    para explicar conceptos.
+
+P3: ¿Debo memorizar las fórmulas?
+R:  No. Proyecta FORMULAS_CENTRALIDADES_IMPRIMIR.txt y lee de ahí.
+    La idea es entender conceptos, no memorizar.
+
+P4: ¿Cuánto tiempo real lleva?
+R:  25-30 minutos siguiendo PLAN_CLASE_CENTRALIDADES.md.
+    Puede ser 15 minutos si aceleras o estudiantes ya conocen grafos.
+
+P5: ¿Qué pasa si un estudiante pregunta "¿Por qué L05?"
+R:  Abre CENTRALIDADES_VISUAL_ASCII.md "Ejemplo 2" y dibuja el grafo sin L05.
+    Muestra que se desconecta en dos componentes.
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+
+🚀 VERSIÓN Y ESTADO
+════════════════════════════════════════════════════════════════════════════════
+
+Versión:        1.0 Completa
+Estado:         ✅ Listo para usar en clase
+Fecha:          Hoy
+Total material: 6 archivos nuevos + 1 notebook modificado
+Tamaño total:   ~63 KB
+Tiempo prep:    25 minutos
+Tiempo clase:   25-30 minutos
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+
+🎯 PRÓXIMAS ACCIONES
+════════════════════════════════════════════════════════════════════════════════
+
+INMEDIATO (Hoy):
+  1. Lee INDICE_MATERIAL_CENTRALIDADES.md
+  2. Lee PLAN_CLASE_CENTRALIDADES.md
+  3. Prueba ejecutar el notebook
+
+ANTES DE CLASE:
+  1. Repasa PLAN minuto por minuto
+  2. Abre todos los archivos en tabs
+  3. Verifica que notebook ejecuta
+  4. Memoriza las 5 preguntas
+
+DURANTE CLASE:
+  1. Sigue PLAN_CLASE_CENTRALIDADES.md
+  2. Consulta otros archivos según sea necesario
+  3. Ejecuta notebook en el minuto 15
+  4. Haz preguntas y deja que piensen
+
+DESPUÉS DE CLASE:
+  1. Los estudiantes hacen Práctica 3 (autoencoder + grafo)
+  2. Calculan centralidades en su propio dataset
+  3. Escriben interpretaciones en notebooks
+  4. Crean video grupal explicando resultados
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+¡Material completo listo! Tienes TODO para explicar centralidades en clase. 🚀
+
+Recomendación: Empieza leyendo INDICE_MATERIAL_CENTRALIDADES.md

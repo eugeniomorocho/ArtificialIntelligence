@@ -1,0 +1,210 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                ║
+║                    ✅ TUTORIALES LISTOS PARA TU CLASE ✅                      ║
+║                                                                                ║
+║                   "Grafos, Autoencoders y una sola vacante                     ║
+║                        en el roadmap: Conecta Móvil"                          ║
+║                                                                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+📚 ARCHIVOS QUE NECESITAS DURANTE LA CLASE:
+
+1. TUTORIAL_AUTOENCODER.ipynb (20 KB)
+   ├─ Qué es un autoencoder
+   ├─ Preparación de datos
+   ├─ Entrenamiento
+   ├─ Detección de anomalías
+   ├─ Comparación con PCA
+   └─ ⏱️ 25-30 minutos
+
+2. TUTORIAL_GRAFOS_NETWORKX.ipynb (22 KB) ⭐ MEJORADO CON CENTRALIDADES
+   ├─ Qué es un grafo
+   ├─ Crear nodos y aristas
+   ├─ Visualización
+   ├─ CENTRALIDAD DE GRADO (¿Cuántos amigos?)
+   ├─ CENTRALIDAD DE INTERMEDIACIÓN (¿Soy puente?)
+   ├─ Comparación visual lado a lado
+   ├─ Aplicación a SIM-box
+   └─ ⏱️ 30-35 minutos
+
+3. TUTORIAL_NODE2VEC.ipynb (19 KB)
+   ├─ Concepto de Node2Vec
+   ├─ Random walks
+   ├─ Embeddings
+   ├─ Visualización t-SNE
+   └─ ⏱️ 25-30 minutos
+
+4. COMPARATIVA_TECNICAS.ipynb (17 KB)
+   ├─ Tabla comparativa
+   ├─ Análisis de urgencia vs complejidad
+   ├─ Validabilidad de cada iniciativa
+   └─ ⭐ RECOMENDACIÓN FINAL: AUTOENCODER
+   └─ ⏱️ 10-15 minutos
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 DOCUMENTOS DE REFERENCIA Y GUÍAS:
+
+✓ GUIA_COMPLETA_CLASE.md
+  → Plan completo de 90 minutos
+  → Estructura de la clase
+  → Tips para ejecutar
+
+✓ CENTRALIDADES_VISUAL_REFERENCE.md
+  → Tabla visual para proyectar
+  → Diagramas ASCII
+  → Si alguien no entiende la diferencia
+
+✓ CHEAT_SHEET_CLASE.md
+  → Timing exacto
+  → Frases clave
+  → Qué decir si alguien no entiende
+  → Tabla rápida
+
+✓ TUTORIAL_CENTRALIDADES_SIMPLES.ipynb
+  → Referencia rápida
+  → Ejemplos sencillos
+
+✓ README_TUTORIALES.md
+  → Índice rápido
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ TIMING DE CLASE (90-115 minutos total):
+
+BLOQUE 1: Introducción (5 minutos)
+  "Conecta Móvil tiene 3 problemas, hoy aprenderemos a evaluar cada uno"
+
+BLOQUE 2: Autoencoder (25-30 minutos)
+  Abre: Tutorial_Autoencoder.ipynb
+  Ejecuta: Celda por celda
+  Muestra: "Estos son los clientes sospechosos"
+
+BLOQUE 3: Grafos y Centralidades (30-35 minutos) ⭐ INCLUYE MEJORAS
+  Abre: Tutorial_Grafos_NetworkX.ipynb
+  Pausa: Proyecta CENTRALIDADES_VISUAL_REFERENCE.md
+  Ejecuta: Pasos 1-5
+  Muestra: Tabla comparativa
+
+BLOQUE 4: Node2Vec (25-30 minutos)
+  Abre: Tutorial_Node2Vec.ipynb
+  Ejecuta: Celda por celda
+  Muestra: t-SNE embeddings
+
+BLOQUE 5: Decisión (10-15 minutos)
+  Abre: Comparativa_Tecnicas.ipynb
+  Muestra: Tabla de comparación
+  Explica: "AUTOENCODER es la mejor opción"
+
+TOTAL: 95-115 minutos ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 LAS 2 CENTRALIDADES (RESUMEN 30 SEGUNDOS):
+
+GRADO (Centralidad de Grado):
+  ├─ Pregunta: "¿Cuántos amigos tengo?"
+  ├─ Mide: Conexiones directas
+  ├─ Rango: 0 a 1
+  ├─ Interpretación: Popular/importante LOCALMENTE
+  └─ Código: grado = nx.degree_centrality(grafo)
+
+INTERMEDIACIÓN (Centralidad de Intermediación):
+  ├─ Pregunta: "¿Qué tan importante soy como puente?"
+  ├─ Mide: Caminos cortos que pasan por ti
+  ├─ Rango: 0 a 1
+  ├─ Interpretación: CRÍTICO para la red
+  └─ Código: intermed = nx.betweenness_centrality(grafo)
+
+DIFERENCIA CLAVE:
+  Alice: Grado alto, intermediación baja → Popular pero NO crítico
+  Diana: Grado bajo, intermediación alta → Poca conexión pero MUY CRÍTICA
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 CÓMO EJECUTAR:
+
+1. Abre terminal
+2. Navega a: cd /Users/eugenio/Documents/ArtificialIntelligence
+3. Abre Jupyter: jupyter notebook
+4. Carga los tutoriales en este orden:
+   - Tutorial_Autoencoder.ipynb
+   - Tutorial_Grafos_NetworkX.ipynb
+   - Tutorial_Node2Vec.ipynb
+   - Comparativa_Tecnicas.ipynb
+5. ¡Que disfrutes la clase!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ CHECKLIST PRE-CLASE:
+
+- [ ] Abre Jupyter Notebook
+- [ ] Carga Tutorial_Autoencoder.ipynb (verifica que ejecuta)
+- [ ] Carga Tutorial_Grafos_NetworkX.ipynb (verifica gráficos)
+- [ ] Carga Tutorial_Node2Vec.ipynb (verifica t-SNE)
+- [ ] Carga Comparativa_Tecnicas.ipynb
+- [ ] Ten CENTRALIDADES_VISUAL_REFERENCE.md abierto
+- [ ] Ten CHEAT_SHEET_CLASE.md visible (para frases clave)
+- [ ] Verifica que pueden ver los gráficos (resolution, proyector)
+- [ ] Prueba conexión a internet (si necesitas descargar datos)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 LO ESPECIAL DE ESTOS TUTORIALES:
+
+✓ Código descomprimido (una acción por línea)
+✓ Muchos print() descriptivos (narrativa en el código)
+✓ ASCII diagrams (conceptos complejos visualizados)
+✓ Tablas claras (resultados formateados)
+✓ Paso a paso (ejecutable celda por celda)
+✓ NUEVO: Mejorado Tutorial_Grafos_NetworkX.ipynb con más centralidades
+✓ NUEVO: Creado Tutorial_Centralidades_Simples.ipynb para referencia rápida
+✓ NUEVO: Creado CENTRALIDADES_VISUAL_REFERENCE.md para proyectar
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎁 FRASES CLAVE PARA DECIR EN CLASE:
+
+"El grado es simple: cuántos amigos directos tienes."
+
+"La intermediación es más interesante: ¿cuántos caminos pasan por ti?"
+
+"No es lo mismo tener muchos amigos que ser un puente."
+
+"Si el nodo desaparece, ¿se rompe la red?"
+
+"Un SIM-box recibe muchas llamadas pero envía pocas."
+
+"Estos tutoriales están en la carpeta. Pueden practicar en casa."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 RECOMENDACIÓN FINAL (que aprenderán al final):
+
+De las 3 iniciativas para Conecta Móvil:
+1. Detección de SIM-box (grafos + análisis)
+2. Churn temprano (AUTOENCODER) ← RECOMENDAMOS ESTO
+3. Influenciadores (node2vec)
+
+¿Por qué AUTOENCODER?
+- Validabilidad: Comparar con modelo supervisado existente
+- Riesgo: Bajo (no hay que desactivar líneas incorrectas)
+- Urgencia: Media (pero muy importante para negocio)
+- Complejidad técnica: Media
+- Datos: Ya disponibles en CDR
+
+¿Y después?
+- Mes 2: SIM-box detection
+- Mes 3: Influencer identification (node2vec)
+
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+ÉXITO EN TU CLASE! 🚀
+
+Si necesitas cambiar algo, los notebooks están listos para modificar on-the-fly.
+El código está descomprimido para que sea fácil entender y cambiar variables.
+
+¿Preguntas? Revisa GUIA_COMPLETA_CLASE.md
+¿Olvidaste algo? Revisa CHEAT_SHEET_CLASE.md
+¿No entienden centralidades? Proyecta CENTRALIDADES_VISUAL_REFERENCE.md
+
