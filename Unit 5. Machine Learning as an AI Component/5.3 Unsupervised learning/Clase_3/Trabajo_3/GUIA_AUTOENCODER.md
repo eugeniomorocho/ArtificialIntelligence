@@ -1,6 +1,6 @@
-# 📚 Guía Docente: Autoencoder para Detección de Churn en Conecta Móvil
+# Guía: Autoencoder para Detección de Churn en Conecta Móvil
 
-## 🎯 Objetivo de la Clase
+## Objetivo de la Clase
 
 Los estudiantes comprenderán que un autoencoder es un MLPRegressor usado de forma específica: **entrada = salida**. Aprenderán por qué esta arquitectura funciona para detectar anomalías en el comportamiento de clientes.
 
@@ -27,7 +27,7 @@ Entrada = Salida. Eso es lo que lo hace autoencoder.
 
 ---
 
-## 🧠 Cómo Funciona (Paso a Paso)
+## Cómo Funciona (Paso a Paso)
 
 ### Paso 1: Entrenamiento (Aprender lo Normal)
 
@@ -68,7 +68,7 @@ Error:      ≈ 0.45  (MUY GRANDE) ⚠️
 
 ---
 
-## 🎯 Aplicado a Conecta Móvil
+## Aplicado a Conecta Móvil
 
 ### El Problema Real
 
@@ -92,7 +92,7 @@ El autoencoder detecta la **Semana 4** (cambio drástico) ANTES de la cancelaci�
 
 ---
 
-## 💻 Código: Qué Significa Cada Paso
+## Código: Qué Significa Cada Paso
 
 ### Paso 1: Crear el Autoencoder
 
@@ -151,7 +151,7 @@ alertas = mse > umbral
 
 ---
 
-## 📊 Comparación: Autoencoder vs PCA
+## Comparación: Autoencoder vs PCA
 
 Ambos comprimen a 3 dimensiones, pero:
 
@@ -165,7 +165,7 @@ Ambos comprimen a 3 dimensiones, pero:
 
 ---
 
-## ✅ Checklist para la Clase
+## Checklist para la Clase
 
 ### Antes de Comenzar
 
